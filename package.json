@@ -20,6 +20,18 @@
         "command": "codemarker.clearSelection",
         "title": "Clear Selection Mark"
       }
+    ],
+    "keybindings": [
+      {
+        "command": "codemarker.markSelection",
+        "key": "alt+shift+m",
+        "mac": "alt+shift+m"
+      },
+      {
+        "command": "codemarker.clearSelection",
+        "key": "alt+shift+u",
+        "mac": "alt+shift+u"
+      }
     ]
   },
   "scripts": {

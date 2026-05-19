@@ -1,7 +1,7 @@
 {
-  "name": "helloworld",
-  "displayName": "HelloWorld",
-  "description": "",
+  "name": "codemarker",
+  "displayName": "Code Marker",
+  "description": "Mark and highlight code regions you've already read",
   "version": "0.0.1",
   "engines": {
     "vscode": "^1.103.0"
@@ -9,13 +9,16 @@
   "categories": [
     "Other"
   ],
-  "activationEvents": [],
   "main": "./out/extension.js",
   "contributes": {
     "commands": [
       {
-        "command": "helloworld.helloWorld",
-        "title": "Hello World"
+        "command": "codemarker.markSelection",
+        "title": "Mark Selection"
+      },
+      {
+        "command": "codemarker.clearSelection",
+        "title": "Clear Selection Mark"
       }
     ]
   },

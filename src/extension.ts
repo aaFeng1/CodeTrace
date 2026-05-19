@@ -1,26 +1,77 @@
-// The module 'vscode' contains the VS Code extensibility API
-// Import the module and reference it with the alias vscode in your code below
 import * as vscode from 'vscode';
 
-// This method is called when your extension is activated
-// Your extension is activated the very first time the command is executed
-export function activate(context: vscode.ExtensionContext) {
+const decorationType = vscode.window.createTextEditorDecorationType({
+	backgroundColor: 'rgba(255, 255, 0, 0.2)',
+	border: '1px solid rgba(255, 200, 0, 0.5)',
+	borderRadius: '2px',
+});
 
-	// Use the console to output diagnostic information (console.log) and errors (console.error)
-	// This line of code will only be executed once when your extension is activated
-	console.log('Congratulations, your extension "helloworld" is now active!');
+// Track marked ranges per editor URI
+const markedRanges = new Map<string, vscode.Range[]>();
 
-	// The command has been defined in the package.json file
-	// Now provide the implementation of the command with registerCommand
-	// The commandId parameter must match the command field in package.json
-	const disposable = vscode.commands.registerCommand('helloworld.helloWorld', () => {
-		// The code you place here will be executed every time your command is executed
-		// Display a message box to the user
-		vscode.window.showInformationMessage('Hello VS Code from HelloWorld!');
-	});
+function markSelection(editor: vscode.TextEditor) {
+	const ranges = markedRanges.get(editor.document.uri.toString()) ?? [];
 
-	context.subscriptions.push(disposable);
+	for (const sel of editor.selections) {
+		if (!sel.isEmpty) {
+			ranges.push(sel);
+		}
+	}
+
+	markedRanges.set(editor.document.uri.toString(), ranges);
+	editor.setDecorations(decorationType, ranges);
 }
 
-// This method is called when your extension is deactivated
+function clearSelection(editor: vscode.TextEditor) {
+	const uri = editor.document.uri.toString();
+	const ranges = markedRanges.get(uri);
+	if (!ranges || ranges.length === 0) {
+		vscode.window.showInformationMessage('No marked ranges in this file.');
+		return;
+	}
+
+	// Remove ranges that overlap with any current selection
+	const newRanges = ranges.filter(marked =>
+		!editor.selections.some(sel => !sel.isEmpty && marked.intersection(sel))
+	);
+
+	if (newRanges.length === ranges.length) {
+		vscode.window.showInformationMessage('No marked range overlaps with the current selection.');
+		return;
+	}
+
+	markedRanges.set(uri, newRanges);
+	editor.setDecorations(decorationType, newRanges);
+}
+
+export function activate(context: vscode.ExtensionContext) {
+	context.subscriptions.push(
+		vscode.commands.registerCommand('codemarker.markSelection', () => {
+			const editor = vscode.window.activeTextEditor;
+			if (!editor) {
+				return;
+			}
+			markSelection(editor);
+		}),
+
+		vscode.commands.registerCommand('codemarker.clearSelection', () => {
+			const editor = vscode.window.activeTextEditor;
+			if (!editor) {
+				return;
+			}
+			clearSelection(editor);
+		}),
+	);
+
+	// Reapply decorations when switching editors
+	context.subscriptions.push(
+		vscode.window.onDidChangeActiveTextEditor(editor => {
+			if (editor) {
+				const ranges = markedRanges.get(editor.document.uri.toString()) ?? [];
+				editor.setDecorations(decorationType, ranges);
+			}
+		}),
+	);
+}
+
 export function deactivate() {}

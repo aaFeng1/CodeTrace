@@ -12,6 +12,23 @@
   "main": "./out/extension.js",
   "activationEvents": [],
   "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codemarker",
+          "title": "Code Marker",
+          "icon": "$(bookmark)"
+        }
+      ]
+    },
+    "views": {
+      "codemarker": [
+        {
+          "id": "codemarker.pinList",
+          "name": "Pins"
+        }
+      ]
+    },
     "commands": [
       {
         "command": "codemarker.markSelection",
@@ -36,6 +53,22 @@
       {
         "command": "codemarker.toggleMarks",
         "title": "Toggle Marks Visibility"
+      },
+      {
+        "command": "codemarker.addPin",
+        "title": "Add Pin"
+      },
+      {
+        "command": "codemarker.addPinAsChild",
+        "title": "Add Called Function"
+      },
+      {
+        "command": "codemarker.removePin",
+        "title": "Remove Pin"
+      },
+      {
+        "command": "codemarker.goToPin",
+        "title": "Go to Pin"
       }
     ],
     "keybindings": [
@@ -58,8 +91,26 @@
         "command": "codemarker.prevMark",
         "key": "alt+shift+p",
         "mac": "alt+shift+p"
+      },
+      {
+        "command": "codemarker.addPin",
+        "key": "alt+shift+d",
+        "mac": "alt+shift+d"
       }
-    ]
+    ],
+    "menus": {
+      "view/item/context": [
+        {
+          "command": "codemarker.addPinAsChild",
+          "when": "view == codemarker.pinList",
+          "group": "inline"
+        },
+        {
+          "command": "codemarker.removePin",
+          "when": "view == codemarker.pinList"
+        }
+      ]
+    }
   },
   "scripts": {
     "vscode:prepublish": "npm run compile",

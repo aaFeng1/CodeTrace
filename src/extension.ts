@@ -1,8 +1,8 @@
 import * as vscode from 'vscode';
 
 const decorationType = vscode.window.createTextEditorDecorationType({
-	backgroundColor: 'rgba(255, 255, 0, 0.2)',
-	border: '1px solid rgba(255, 200, 0, 0.5)',
+	backgroundColor: 'rgba(100, 140, 200, 0.1)',
+	border: '1px solid rgba(100, 140, 200, 0.8)',
 	borderRadius: '2px',
 });
 

@@ -1,5 +1,12 @@
 import * as vscode from 'vscode';
 
+const STATE_KEY = 'markedIntervals';
+
+interface SerializedInterval {
+	sl: number; sc: number;
+	el: number; ec: number;
+}
+
 const decorationType = vscode.window.createTextEditorDecorationType({
 	backgroundColor: 'rgba(100, 140, 200, 0.1)',
 	border: '1px solid rgba(100, 140, 200, 0.8)',
@@ -17,9 +24,27 @@ function posMax(a: vscode.Position, b: vscode.Position): vscode.Position {
 	return a.compareTo(b) >= 0 ? a : b;
 }
 
-/** True when two ranges share at least one character or touch at a boundary. */
 function touchesOrOverlaps(a: vscode.Range, b: vscode.Range): boolean {
 	return !a.end.isBefore(b.start) && !b.end.isBefore(a.start);
+}
+
+function serialize(): Record<string, SerializedInterval[]> {
+	const data: Record<string, SerializedInterval[]> = {};
+	for (const [uri, ranges] of markedIntervals) {
+		data[uri] = ranges.map(r => ({
+			sl: r.start.line, sc: r.start.character,
+			el: r.end.line, ec: r.end.character,
+		}));
+	}
+	return data;
+}
+
+function deserialize(data: Record<string, SerializedInterval[]>): void {
+	for (const [uri, ranges] of Object.entries(data)) {
+		markedIntervals.set(uri, ranges.map(
+			r => new vscode.Range(r.sl, r.sc, r.el, r.ec)
+		));
+	}
 }
 
 function markSelection(editor: vscode.TextEditor) {
@@ -72,7 +97,6 @@ function clearSelection(editor: vscode.TextEditor) {
 			const nextParts: vscode.Range[] = [];
 			for (const part of parts) {
 				if (sel.end.compareTo(part.start) <= 0 || sel.start.compareTo(part.end) >= 0) {
-					// sel与part无重叠
 					nextParts.push(part);
 				} else {
 					changed = true;
@@ -100,16 +124,28 @@ function clearSelection(editor: vscode.TextEditor) {
 }
 
 export function activate(context: vscode.ExtensionContext) {
+	// Restore persisted intervals
+	const saved = context.globalState.get<Record<string, SerializedInterval[]>>(STATE_KEY);
+	if (saved) {
+		deserialize(saved);
+	}
+
+	function persist() {
+		context.globalState.update(STATE_KEY, serialize());
+	}
+
 	context.subscriptions.push(
 		vscode.commands.registerCommand('codemarker.markSelection', () => {
 			const editor = vscode.window.activeTextEditor;
 			if (!editor) { return; }
 			markSelection(editor);
+			persist();
 		}),
 		vscode.commands.registerCommand('codemarker.clearSelection', () => {
 			const editor = vscode.window.activeTextEditor;
 			if (!editor) { return; }
 			clearSelection(editor);
+			persist();
 		}),
 	);
 

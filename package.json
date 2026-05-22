@@ -20,6 +20,22 @@
       {
         "command": "codemarker.clearSelection",
         "title": "Clear Selection Mark"
+      },
+      {
+        "command": "codemarker.clearAll",
+        "title": "Clear All Marks in File"
+      },
+      {
+        "command": "codemarker.nextMark",
+        "title": "Go to Next Mark"
+      },
+      {
+        "command": "codemarker.prevMark",
+        "title": "Go to Previous Mark"
+      },
+      {
+        "command": "codemarker.toggleMarks",
+        "title": "Toggle Marks Visibility"
       }
     ],
     "keybindings": [
@@ -32,6 +48,16 @@
         "command": "codemarker.clearSelection",
         "key": "alt+shift+u",
         "mac": "alt+shift+u"
+      },
+      {
+        "command": "codemarker.nextMark",
+        "key": "alt+shift+n",
+        "mac": "alt+shift+n"
+      },
+      {
+        "command": "codemarker.prevMark",
+        "key": "alt+shift+p",
+        "mac": "alt+shift+p"
       }
     ]
   },

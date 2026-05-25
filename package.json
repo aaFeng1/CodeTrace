@@ -26,6 +26,10 @@
         {
           "id": "codemarker.pinList",
           "name": "Pins"
+        },
+        {
+          "id": "codemarker.noteList",
+          "name": "Notes"
         }
       ]
     },
@@ -60,7 +64,31 @@
       },
       {
         "command": "codemarker.addPinAsChild",
-        "title": "Add Called Function"
+        "title": "Add Func"
+      },
+      {
+        "command": "codemarker.addNote",
+        "title": "Add Note"
+      },
+      {
+        "command": "codemarker.editNote",
+        "title": "Edit Note"
+      },
+      {
+        "command": "codemarker.removeNote",
+        "title": "Remove Note"
+      },
+      {
+        "command": "codemarker.goToNote",
+        "title": "Go to Note"
+      },
+      {
+        "command": "codemarker.deleteSelectedNote",
+        "title": "Delete Selected Note"
+      },
+      {
+        "command": "codemarker.deleteSelectedPin",
+        "title": "Delete Selected Pin"
       },
       {
         "command": "codemarker.removePin",
@@ -69,6 +97,26 @@
       {
         "command": "codemarker.goToPin",
         "title": "Go to Pin"
+      },
+      {
+        "command": "codemarker.switchToSession",
+        "title": "Switch to Session"
+      },
+      {
+        "command": "codemarker.switchSession",
+        "title": "Switch Session"
+      },
+      {
+        "command": "codemarker.newSession",
+        "title": "New Session"
+      },
+      {
+        "command": "codemarker.renameSession",
+        "title": "Rename Session"
+      },
+      {
+        "command": "codemarker.deleteSession",
+        "title": "Delete Session"
       }
     ],
     "keybindings": [
@@ -96,18 +144,59 @@
         "command": "codemarker.addPin",
         "key": "alt+shift+d",
         "mac": "alt+shift+d"
+      },
+      {
+        "command": "codemarker.deleteSelectedPin",
+        "key": "delete",
+        "mac": "delete",
+        "when": "focusedView == codemarker.pinList"
+      },
+      {
+        "command": "codemarker.addNote",
+        "key": "alt+shift+a",
+        "mac": "alt+shift+a"
+      },
+      {
+        "command": "codemarker.deleteSelectedNote",
+        "key": "delete",
+        "mac": "delete",
+        "when": "focusedView == codemarker.noteList"
       }
     ],
     "menus": {
+      "view/title": [
+        {
+          "command": "codemarker.newSession",
+          "when": "view == codemarker.pinList",
+          "group": "navigation"
+        }
+      ],
       "view/item/context": [
         {
           "command": "codemarker.addPinAsChild",
-          "when": "view == codemarker.pinList",
-          "group": "inline"
+          "when": "view == codemarker.pinList && viewItem == pin",
+          "group": "inline",
+          "icon": "$(add)"
         },
         {
           "command": "codemarker.removePin",
-          "when": "view == codemarker.pinList"
+          "when": "view == codemarker.pinList && viewItem == pin"
+        },
+        {
+          "command": "codemarker.renameSession",
+          "when": "view == codemarker.pinList && viewItem == session"
+        },
+        {
+          "command": "codemarker.deleteSession",
+          "when": "view == codemarker.pinList && viewItem == session"
+        },
+        {
+          "command": "codemarker.editNote",
+          "when": "view == codemarker.noteList && viewItem == note"
+        },
+        {
+          "command": "codemarker.removeNote",
+          "when": "view == codemarker.noteList && viewItem == note"
         }
       ]
     }

@@ -26,10 +26,6 @@
         {
           "id": "codemarker.pinList",
           "name": "Pins"
-        },
-        {
-          "id": "codemarker.noteList",
-          "name": "Notes"
         }
       ]
     },
@@ -65,26 +61,6 @@
       {
         "command": "codemarker.addPinAsChild",
         "title": "Add Func"
-      },
-      {
-        "command": "codemarker.addNote",
-        "title": "Add Note"
-      },
-      {
-        "command": "codemarker.editNote",
-        "title": "Edit Note"
-      },
-      {
-        "command": "codemarker.removeNote",
-        "title": "Remove Note"
-      },
-      {
-        "command": "codemarker.goToNote",
-        "title": "Go to Note"
-      },
-      {
-        "command": "codemarker.deleteSelectedNote",
-        "title": "Delete Selected Note"
       },
       {
         "command": "codemarker.deleteSelectedPin",
@@ -150,17 +126,6 @@
         "key": "delete",
         "mac": "delete",
         "when": "focusedView == codemarker.pinList"
-      },
-      {
-        "command": "codemarker.addNote",
-        "key": "alt+shift+a",
-        "mac": "alt+shift+a"
-      },
-      {
-        "command": "codemarker.deleteSelectedNote",
-        "key": "delete",
-        "mac": "delete",
-        "when": "focusedView == codemarker.noteList"
       }
     ],
     "menus": {
@@ -189,14 +154,6 @@
         {
           "command": "codemarker.deleteSession",
           "when": "view == codemarker.pinList && viewItem == session"
-        },
-        {
-          "command": "codemarker.editNote",
-          "when": "view == codemarker.noteList && viewItem == note"
-        },
-        {
-          "command": "codemarker.removeNote",
-          "when": "view == codemarker.noteList && viewItem == note"
         }
       ]
     }
